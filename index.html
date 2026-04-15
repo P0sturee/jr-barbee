@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JR Barbearia</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+--bg:#000;
+--card:#121212;
+--card2:#1E1E1E;
+--gold:#D4AF37;
+--text:#E0E0E0;
+--border:#2a2a2a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{background:var(--bg);color:var(--text);}
+
+.container{max-width:500px;margin:auto;padding:20px;}
+
+.hidden{display:none;}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{color:var(--gold);font-weight:bold;}
+
+.btn{
+padding:14px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn-gold{
+background:linear-gradient(145deg,#D4AF37,#C5A02F);
+color:#000;
+width:100%;
+}
+
+.input{
+width:100%;
+padding:12px;
+margin:8px 0;
+background:var(--card);
+border:1px solid var(--border);
+color:#fff;
+border-radius:8px;
+}
+
+.card{
+background:var(--card2);
+padding:15px;
+border-radius:10px;
+border:1px solid var(--border);
+margin-bottom:12px;
+}
+
+.title{color:var(--gold);margin-bottom:10px;}
+
+.service{display:flex;justify-content:space-between;cursor:pointer;}
+
+.barber{display:flex;align-items:center;gap:10px;}
+.barber img{width:40px;height:40px;border-radius:50%;}
+
+.nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#111;
+display:flex;
+border-top:1px solid var(--border);
+}
+
+.nav button{
+flex:1;
+padding:12px;
+background:none;
+border:none;
+color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div class="logo">JR BARBEARIA</div>
+<button class="btn" onclick="go('login')"><i class="fa fa-sign-out"></i></button>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+<h2 class="title">Entrar</h2>
+<input class="input" placeholder="Email">
+<input class="input" type="password" placeholder="Senha">
+<button class="btn btn-gold" onclick="go('agendamento')">Entrar</button>
+<p onclick="go('registro')">Criar conta</p>
+</div>
+
+<!-- REGISTRO -->
+<div id="registro" class="hidden">
+<h2 class="title">Cadastro</h2>
+<input class="input" placeholder="Nome">
+<input class="input" placeholder="Telefone">
+<input class="input" placeholder="Email">
+<input class="input" placeholder="Senha">
+<button class="btn btn-gold" onclick="go('agendamento')">Cadastrar</button>
+</div>
+
+<!-- AGENDAMENTO -->
+<div id="agendamento" class="hidden">
+
+<h3 class="title">Serviço</h3>
+<div class="card service">Corte <span>R$40</span></div>
+<div class="card service">Barba <span>R$30</span></div>
+
+<h3 class="title">Profissional</h3>
+<div class="card barber"><img src="https://i.pravatar.cc/100">João</div>
+
+<h3 class="title">Horário</h3>
+<div class="card">14:00</div>
+
+<button class="btn btn-gold" onclick="go('pagamento')">Continuar</button>
+</div>
+
+<!-- PAGAMENTO -->
+<div id="pagamento" class="hidden">
+<h3 class="title">Pagamento</h3>
+<div class="card">PIX</div>
+<div class="card">Cartão</div>
+
+<button class="btn btn-gold" onclick="go('confirmado')">Finalizar</button>
+</div>
+
+<!-- CONFIRMADO -->
+<div id="confirmado" class="hidden">
+<h2 class="title">Confirmado ✔</h2>
+<p>Te esperamos na JR BARBEARIA</p>
+</div>
+
+</div>
+
+<script>
+function go(id){
+document.querySelectorAll('.container > div').forEach(e=>e.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
